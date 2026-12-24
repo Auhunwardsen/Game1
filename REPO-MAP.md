@@ -4,6 +4,7 @@
 - Source/Game1/UI/: HUD, menus, and UMG widget C++ logic.
 - Source/Game1/Systems/: Core game mode, save system, and gameplay managers.
 - ArtSource/: Raw Blender (.blend) source files (Characters, Environment, Props).
+- Tools/check_repo.py: Light repo checks (LFS, generated folders, .uproject, conflict markers), also run on every pull request.
 - Tools/: Python automation scripts for Blender exports and build helpers.
 - README.md: PC setup steps and daily workflow.
 - Game1.uproject: Unreal project file and engine version.

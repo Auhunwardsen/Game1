@@ -1,0 +1,23 @@
+# Light checks that do not need Unreal Engine. The job name is the check name
+# that the "main" ruleset requires, so rename both together.
+name: Repo checks
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  repo-checks:
+    name: repo-checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - run: python3 Tools/check_repo.py

@@ -28,3 +28,11 @@
   - `ArtSource/`: Raw Blender `.blend` files (`Characters/`, `Environment/`, `Props/`)—never inside `Content/`.
   - `Tools/`: Python automation scripts for Blender exports and build helpers.
 - **Maintain `REPO-MAP.md`:** Append a 1-line summary to `REPO-MAP.md` whenever creating a new C++ class or Python script.
+
+## 4. Pull Requests, Checks & Main Branch Protection
+- **Never push to `main`.** Every change, including rule syncs from `S:\`, goes on your own branch and into `main` through a pull request. Never delete `main`, `austin/dev` or `aaron/dev`.
+- **Checks:** `.github/workflows/repo-checks.yml` runs `Tools/check_repo.py` on each pull request as the check `repo-checks`. Run `python Tools/check_repo.py` after staging and before pushing. Fix what it reports; never weaken or skip the check to get it green.
+- **Auto-merge is opt-in per pull request.** `repo-checks` does not compile the project. Turn auto-merge on only for changes that need no Unreal build (docs, rules, scripts). C++, `.uproject`, `Config/` or asset changes need a local Unreal build first; say in the pull request whether that was done.
+- **Merge method:** Use a merge commit, not squash, for `austin/dev` and `aaron/dev`, so those long-lived branches do not conflict with `main` later. Then merge `main` back into them.
+- **Planned, not set up: full Unreal build check.** It will run on one of our own PCs as a self-hosted GitHub runner, once there is real gameplay code. Do not register a self-hosted runner while the repo is public: a stranger's pull request could run code on that PC.
+- **If the repo goes private on GitHub's free plan,** rulesets and auto-merge stop working (they need GitHub Pro). Keep following these rules by hand.
