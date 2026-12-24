@@ -1,7 +1,11 @@
 ﻿# Repository Map (1-Line File Index)
 - AGENTS.md: Master multi-PC coordination, token-saving, and Win64 coding rules.
-- Source/Player/: Player character, movement, camera, and input C++ classes.
-- Source/UI/: HUD, menus, and UMG widget C++ logic.
-- Source/Systems/: Core game mode, save system, and gameplay managers.
+- Source/Game1/Player/: Player character, movement, camera, and input C++ classes.
+- Source/Game1/UI/: HUD, menus, and UMG widget C++ logic.
+- Source/Game1/Systems/: Core game mode, save system, and gameplay managers.
 - ArtSource/: Raw Blender (.blend) source files (Characters, Environment, Props).
 - Tools/: Python automation scripts for Blender exports and build helpers.
+- README.md: PC setup steps and daily workflow.
+- Game1.uproject: Unreal project file and engine version.
+- Config/: Engine, input, and project settings (DX12 SM6, Enhanced Input).
+- Source/*.Target.cs, Source/Game1/Game1.Build.cs: Build targets and module dependencies.
