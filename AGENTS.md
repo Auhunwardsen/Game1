@@ -7,6 +7,7 @@
    - Austin works on `austin/dev` (`G:\Projects\Game1`)
    - Aaron works on `aaron/dev` (`Z:\Projects\Game1`)
    - Server (`tiroc`) runs on `main` (`D:\Game1`)
+   - Cloud Claude sessions work on `claude/*` branches and open pull requests into `main`. They cannot reach `S:\`, so check locks before merging their changes to shared assets.
    - Never force-push `main`.
 4. **Local vs. Server Agent Handoffs:**
    - **Local Agents** edit active branch code/Blueprints directly on the workstation.
@@ -22,7 +23,7 @@
 ## 3. Desktop Win64 Only & Game Organization
 - **Target Platform:** Windows x64 (`Win64`) DirectX 12 SM6 only (Mouse/Keyboard + Gamepad via Enhanced Input). Do not add mobile or console target configs.
 - **Folder Structure:**
-  - `Source/<Feature>/`: Modular C++ classes (`Player/`, `UI/`, `Systems/`). Prefix classes (`A`, `U`, `F`).
+  - `Source/Game1/<Feature>/`: Modular C++ classes (`Player/`, `UI/`, `Systems/`). Prefix classes (`A`, `U`, `F`).
   - `Content/<Feature>/`: UE5 assets grouped by system (`Blueprints/`, `Maps/`, `Meshes/`, `Materials/`). Prefix assets (`BP_`, `WBP_`, `SM_`, `SK_`, `M_`, `T_`).
   - `ArtSource/`: Raw Blender `.blend` files (`Characters/`, `Environment/`, `Props/`)—never inside `Content/`.
   - `Tools/`: Python automation scripts for Blender exports and build helpers.
